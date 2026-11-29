@@ -20,10 +20,12 @@ agent's job, so leave it out unless a bug you found depends on it.
   `tags` is eight digits 0 to 5 (beach, culture, food, nature, nightlife,
   adventure, shopping, relax). `countries/order.json` sets the list order.
   A place id is `<destination id>-<slug of name>`, such as `jp-kyoto`.
-- The other files in `data/` are maps keyed by place or destination id:
-  `unesco/`, `facts/` (capitals and parks, LGBTQ+, advisories, family),
-  `festivals.json`, `parks/`, `places/` (coordinates, ranges, areas, aliases,
-  remote, micronations, linked) and `metros/`. `data/README.md` explains each.
+- `data/core/` (interests, regions and homes) holds lists. The other files
+  in `data/` are maps keyed by place or destination id: `unesco/`, `facts/`
+  (capitals and parks, LGBTQ+, advisories, family), `festivals.json`,
+  `parks/`, `places/` (coordinates, ranges, areas, area terms, aliases,
+  remote, micronations, linked) and `metros/`. `data/README.md` explains
+  each.
 - `tools/build-data.js` writes `docs/js/data.js`; `tools/build-pages.js`
   writes `docs/explore/`, `docs/place/<id>/` and `docs/sitemap.xml`. Both take
   `--check`. `npm run build` runs both.
@@ -33,7 +35,8 @@ agent's job, so leave it out unless a bug you found depends on it.
   no DOM and loads in Node: `E.buildIndex(require("./docs/js/data.js"))`.
 - `docs/js/app.js`: the quiz, results, Explore, the details dialog, the
   Shortlist and export, the Appearance panel and web addresses. State is saved
-  in `localStorage` under `wtt:v1`. `docs/sw.js` caches the app; `CACHE` must
+  in `localStorage` under `wtt:v1`, and the install prompt's dismissal time
+  under `wtt:install-dismissed`. `docs/sw.js` caches the app; `CACHE` must
   change whenever a cached file changes.
 - House rules: a strict Content-Security-Policy in every page (no inline
   scripts, styles or event handlers; computed styles go through `data-css`),
@@ -64,7 +67,7 @@ violations) and failed request.
 ### 1. Edge cases and security
 Try: hostile hashes (`#r-<img src=x onerror=alert(1)>`, `#r-zzzz`,
 `#constructor`), unknown place addresses (`/place/constructor/`), corrupt or
-hand-edited `wtt:v1` in `localStorage`, every month with every trip length
+hand-edited `wtt:v1` and `wtt:install-dismissed` in `localStorage`, every month with every trip length
 for one microstate (stay caps), saving and removing places, Shortlist export
 as CSV, JSON and text (quoting of commas and quotes, both temperature
 columns), the Back and Forward buttons around the details dialog, keyboard
