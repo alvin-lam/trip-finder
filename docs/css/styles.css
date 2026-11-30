@@ -228,6 +228,14 @@ button.hero__tile:focus-visible { outline: 3px solid var(--teal); outline-offset
 
 .select { width: 100%; max-width: 360px; padding: 11px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
 .input { width: 100%; padding: 11px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
+/* Search box with its own clear button. The browser's built-in clear icon is hidden so only one shows. */
+.search-field { position: relative; display: block; }
+.search-field .input { padding-right: 42px; }
+.search-field input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+.search-clear { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); font: inherit; font-size: 0.95rem; line-height: 1; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.search-clear:hover { background: var(--surface-2); color: var(--text); }
+.search-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search-clear[hidden] { display: none; }
 
 /* ---------- Results ---------- */
 .results-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 8px 0 18px; }

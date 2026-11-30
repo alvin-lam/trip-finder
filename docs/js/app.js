@@ -892,7 +892,7 @@
         <h1 class="h1--sm">Explore regions, countries and cities</h1>
         <p class="muted">Filter by month, interest or cost, or search for a place you have in mind.</p>
         <div class="filters" id="explore-filters">
-          <label>Search<input class="input" type="search" data-filter="q" placeholder="Places, countries or codes (US, FR)" value="${esc(state.explore.q)}" /></label>
+          <label>Search<span class="search-field"><input class="input" type="search" data-filter="q" placeholder="Places, countries or codes (US, FR)" value="${esc(state.explore.q)}" /><button type="button" class="search-clear" data-action="clear-search" aria-label="Clear search" title="Clear search"${state.explore.q ? "" : " hidden"}>✕</button></span></label>
           <label>Region<select class="select" data-filter="region"><option value="">All regions</option>${index.regions
             .map((r) => `<option value="${r.id}">${esc(r.name)}</option>`)
             .join("")}</select></label>
@@ -1847,6 +1847,15 @@
       renderExplore();
       window.scrollTo({ top: 0, behavior: "smooth" });
     },
+    // The ✕ in the search box empties it and keeps the other filters.
+    "clear-search": () => {
+      const input = $('[data-filter="q"]');
+      state.explore.q = "";
+      input.value = "";
+      syncSearchClear(input);
+      renderExplore();
+      input.focus();
+    },
     "clear-filters": () => {
       state.explore = { q: "", region: "", month: 0, interest: "", cost: 5, kind: "", only: "", unesco: "", remote: "", lgbtq: "", advisory: "" };
       $("#view-explore").innerHTML = "";
@@ -1900,9 +1909,16 @@
     }
   });
 
+  // Shows the search box's ✕ only while there is text to clear.
+  function syncSearchClear(input) {
+    const btn = input.parentElement.querySelector(".search-clear");
+    if (btn) btn.hidden = !input.value;
+  }
+
   document.addEventListener("input", (e) => {
     if (e.target.dataset.filter === "q") {
       state.explore.q = e.target.value;
+      syncSearchClear(e.target);
       renderExplore();
     }
   });
