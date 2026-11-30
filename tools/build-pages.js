@@ -104,11 +104,18 @@ function placePage(city) {
   const url = `${SITE}place/${city.id}/`;
   const temps = city.temps || c.temps;
   const best = E.formatMonths(city.best);
-  // Name the best-known nearby attraction when it still fits a search result (160 characters).
+  // The richest description that still fits a search result (160 characters): the blurb,
+  // where the place is, its best-known nearby attraction and the best time to visit.
   const near1 = city.nationalParks[0] || city.unesco || city.historicSites[0];
-  const plain = `${city.blurb} Best time to visit: ${best}.`;
-  const withSight = near1 && `${city.blurb} Near ${near1}. Best time to visit: ${best}.`;
-  const description = withSight && withSight.length <= 160 ? withSight : plain;
+  // States and provinces read well in a sentence ("Moab is in Utah, United States");
+  // other countries' regions ("South", "Zagreb & Central Croatia") do not, so only the country is named.
+  const STATES = ["us", "ca", "mx", "au", "br", "in", "ar", "de", "at", "ch"];
+  const area = STATES.includes(c.id) && city.area && city.area !== city.name ? city.area : "";
+  const loc = [area, sameName(city.name, c.name) ? "" : c.name].filter(Boolean).join(", ");
+  const inLoc = loc ? ` ${city.name} is in ${loc}.` : "";
+  const nearSight = near1 ? ` Near ${near1}.` : "";
+  const when = ` Best time to visit: ${best}.`;
+  const description = [inLoc + nearSight, nearSight, inLoc, ""].map((mid) => `${city.blurb}${mid}${when}`).find((d) => d.length <= 160) || `${city.blurb}${when}`;
   const where = [city.area, sameName(city.name, c.name) ? "" : c.name, city.region.name].filter(Boolean).join(" · ");
   const facts = [
     `<li>Where: ${esc(where)}</li>`,
