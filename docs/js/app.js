@@ -439,7 +439,7 @@
   }
 
   // Each view, and each open place, gets its own browser tab title.
-  const SITE_TITLE = "Trip Finder | All Trips Considered";
+  const SITE_TITLE = "Trip Finder by All Trips Considered";
   // Every view keeps the same tab title.
   function pageTitle() {
     return SITE_TITLE;

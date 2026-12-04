@@ -36,7 +36,7 @@ function swap(html, re, value) {
   return html.replace(re, value);
 }
 
-const TAB_TITLE = "Trip Finder | All Trips Considered";
+const TAB_TITLE = "Trip Finder by All Trips Considered";
 
 function page({ depth, url, title, description, jsonld, noscript }) {
   let html = TEMPLATE;
@@ -75,7 +75,7 @@ function explorePage() {
   return page({
     depth: 1,
     url: `${SITE}explore/`,
-    title: "Explore destinations | Trip Finder | All Trips Considered",
+    title: "Explore destinations | Trip Finder by All Trips Considered",
     description,
     jsonld: {
       "@context": "https://schema.org",

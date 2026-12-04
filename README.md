@@ -51,7 +51,7 @@ Live site: https://tripfinder.alltripsconsidered.com/
 
 On the live site, Explore lives at `/explore/` and each place at `/place/<id>/`, for example `/place/jp-kyoto/`. Opening a place in the app moves the address there, and closing it returns to the address it was opened from, so one Back then leaves the view. Back and Forward also move between places. The Shortlist (`/#shortlist`) and quiz results (`/#r-…`) stay on the home page, since they belong to one visitor. Copies of the app that are not on the live domain or localhost, such as a `file://` page or an embedded preview, keep to `#explore`-style links.
 
-Each address also has its own static page with a title, description, canonical address, link-preview tags, schema.org structured data (`TouristDestination` and a breadcrumb trail) and a no-JavaScript summary. The summary gives the best months, typical highs, cost, World Heritage, national parks, festivals and nearby places. Each view has one main heading. The browser tab always reads "Trip Finder | All Trips Considered", while link previews carry each page's own title. The sitemap gives each address the date its page last changed.
+Each address also has its own static page with a title, description, canonical address, link-preview tags, schema.org structured data (`TouristDestination` and a breadcrumb trail) and a no-JavaScript summary. The summary gives the best months, typical highs, cost, World Heritage, national parks, festivals and nearby places. Each view has one main heading. The browser tab always reads "Trip Finder by All Trips Considered", while link previews carry each page's own title. The sitemap gives each address the date its page last changed.
 
 ### Install and offline use
 
