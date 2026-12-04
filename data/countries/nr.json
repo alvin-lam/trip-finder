@@ -1,5 +1,8 @@
 {
   "id": "nr",
+  "kind": "microstate",
+  "status": "Sovereign island microstate",
+  "maxDays": 2,
   "name": "Nauru",
   "flag": "🇳🇷",
   "region": "oce",

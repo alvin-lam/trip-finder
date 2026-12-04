@@ -1,5 +1,8 @@
 {
   "id": "mh",
+  "kind": "microstate",
+  "status": "Sovereign island microstate",
+  "maxDays": 5,
   "name": "Marshall Islands",
   "flag": "🇲🇭",
   "region": "oce",

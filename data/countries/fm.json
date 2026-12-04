@@ -1,5 +1,8 @@
 {
   "id": "fm",
+  "kind": "microstate",
+  "status": "Sovereign island microstate",
+  "maxDays": 10,
   "name": "Micronesia",
   "flag": "🇫🇲",
   "region": "oce",

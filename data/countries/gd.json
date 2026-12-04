@@ -1,5 +1,8 @@
 {
   "id": "gd",
+  "kind": "microstate",
+  "status": "Sovereign island microstate",
+  "maxDays": 7,
   "name": "Grenada",
   "flag": "🇬🇩",
   "region": "cac",

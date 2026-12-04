@@ -1,5 +1,8 @@
 {
   "id": "ag",
+  "kind": "microstate",
+  "status": "Sovereign island microstate",
+  "maxDays": 7,
   "name": "Antigua and Barbuda",
   "flag": "🇦🇬",
   "region": "cac",

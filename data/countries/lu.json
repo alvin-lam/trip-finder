@@ -1,8 +1,5 @@
 {
   "id": "lu",
-  "kind": "microstate",
-  "status": "Sovereign microstate",
-  "maxDays": 4,
   "name": "Luxembourg",
   "flag": "🇱🇺",
   "region": "wne",

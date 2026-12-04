@@ -55,7 +55,7 @@ Each destination file has a `cities` list. A place is one line:
 
 A place's id is `<destination id>-<name in lower case>`, with accents removed and anything other than letters and digits replaced by hyphens: "Reykjavík" in Iceland is `is-reykjavik`. The maps in the other files are keyed by these ids, and the app refuses to load if an id matches no place. Renaming a place changes its id, so add the old id to `places/renamed.json`.
 
-Destination fields: `cost` is 1 (very cheap) to 5 (very expensive); `temps` are representative highs; `best` are the best months. Microstates and territories also take `kind`, `status`, and optionally `of`, `sovereign`, `visitFrom` and `maxDays`.
+Destination fields: `cost` is 1 (very cheap) to 5 (very expensive); `temps` are representative highs; `best` are the best months. Microstates are the sovereign countries under 1,000 km². Microstates and territories also take `kind`, `status`, and optionally `of`, `sovereign`, `visitFrom` and `maxDays`.
 
 ## Festivals
 

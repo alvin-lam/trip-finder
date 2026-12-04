@@ -1,5 +1,8 @@
 {
   "id": "bh",
+  "kind": "microstate",
+  "status": "Sovereign island microstate",
+  "maxDays": 3,
   "name": "Bahrain",
   "flag": "🇧🇭",
   "region": "mena",

@@ -1,5 +1,8 @@
 {
   "id": "vc",
+  "kind": "microstate",
+  "status": "Sovereign island microstate",
+  "maxDays": 10,
   "name": "Saint Vincent and the Grenadines",
   "flag": "🇻🇨",
   "region": "cac",

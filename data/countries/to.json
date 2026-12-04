@@ -1,5 +1,8 @@
 {
   "id": "to",
+  "kind": "microstate",
+  "status": "Sovereign island microstate",
+  "maxDays": 10,
   "name": "Tonga",
   "flag": "🇹🇴",
   "region": "oce",

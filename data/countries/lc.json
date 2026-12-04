@@ -1,5 +1,8 @@
 {
   "id": "lc",
+  "kind": "microstate",
+  "status": "Sovereign island microstate",
+  "maxDays": 7,
   "name": "Saint Lucia",
   "flag": "🇱🇨",
   "region": "cac",

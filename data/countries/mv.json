@@ -1,5 +1,8 @@
 {
   "id": "mv",
+  "kind": "microstate",
+  "status": "Sovereign island microstate",
+  "maxDays": 10,
   "name": "Maldives",
   "flag": "🇲🇻",
   "region": "sas",

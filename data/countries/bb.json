@@ -1,5 +1,8 @@
 {
   "id": "bb",
+  "kind": "microstate",
+  "status": "Sovereign island microstate",
+  "maxDays": 7,
   "name": "Barbados",
   "flag": "🇧🇧",
   "region": "cac",

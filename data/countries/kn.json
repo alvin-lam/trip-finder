@@ -1,5 +1,8 @@
 {
   "id": "kn",
+  "kind": "microstate",
+  "status": "Sovereign island microstate",
+  "maxDays": 5,
   "name": "Saint Kitts and Nevis",
   "flag": "🇰🇳",
   "region": "cac",
