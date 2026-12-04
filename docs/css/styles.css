@@ -236,6 +236,19 @@ button.hero__tile:focus-visible { outline: 3px solid var(--teal); outline-offset
 .search-clear:hover { background: var(--surface-2); color: var(--text); }
 .search-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .search-clear[hidden] { display: none; }
+/* Suggestions under the Explore search box. */
+.search-suggest { position: absolute; left: 0; width: max(100%, min(460px, calc(100vw - 32px))); top: calc(100% + 6px); z-index: 25; margin: 0; padding: 6px; list-style: none; max-height: min(360px, 60vh); overflow-y: auto; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16); text-transform: none; letter-spacing: 0; font-size: 0.95rem; font-weight: 400; }
+.search-suggest[hidden] { display: none; }
+.search-suggest__item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.search-suggest__item:hover, .search-suggest__item[aria-selected="true"] { background: var(--surface-2); }
+.search-suggest__item[aria-selected="true"] { box-shadow: inset 3px 0 0 var(--accent); }
+.search-suggest__icon { flex: none; width: 1.5em; text-align: center; font-size: 1.1rem; }
+.search-suggest__text { flex: 1; min-width: 0; display: grid; }
+.search-suggest__label { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-suggest__label mark { background: none; color: var(--accent); font-weight: 700; padding: 0; margin: 0; border-radius: 0; }
+.search-suggest__sub { font-size: 0.8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-suggest__kind { flex: none; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 420px) { .search-suggest__kind { display: none; } }
 
 /* ---------- Results ---------- */
 .results-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 8px 0 18px; }

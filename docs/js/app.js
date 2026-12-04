@@ -898,7 +898,7 @@
         <h1 class="h1--sm">Explore regions, countries and cities</h1>
         <p class="muted">Filter by month, interest or cost, or search for a place you have in mind.</p>
         <div class="filters" id="explore-filters">
-          <label>Search<span class="search-field"><input class="input" type="search" data-filter="q" placeholder="Places, countries or codes (US, FR)" value="${esc(state.explore.q)}" /><button type="button" class="search-clear" data-action="clear-search" aria-label="Clear search" title="Clear search"${state.explore.q ? "" : " hidden"}>✕</button></span></label>
+          <label>Search<span class="search-field"><input class="input" type="search" data-filter="q" placeholder="Places, countries or codes (US, FR)" value="${esc(state.explore.q)}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-suggest" autocomplete="off" /><button type="button" class="search-clear" data-action="clear-search" aria-label="Clear search" title="Clear search"${state.explore.q ? "" : " hidden"}>✕</button><ul class="search-suggest" id="search-suggest" role="listbox" aria-label="Suggestions" hidden></ul></span></label>
           <label>Region<select class="select" data-filter="region"><option value="">All regions</option>${index.regions
             .map((r) => `<option value="${r.id}">${esc(r.name)}</option>`)
             .join("")}</select></label>
@@ -1859,6 +1859,7 @@
       state.explore.q = "";
       input.value = "";
       syncSearchClear(input);
+      closeSuggest(input);
       renderExplore();
       input.focus();
     },
@@ -1921,12 +1922,173 @@
     if (btn) btn.hidden = !input.value;
   }
 
+  // ---------- Search suggestions ----------
+  // As the visitor types, a list under the search box offers destinations, places,
+  // regions, festivals and parks or landmarks. Matching ignores accents and case: names
+  // that start with the text come first, then names with a word that starts with it,
+  // then (from three letters) names that contain it. Popular places rank higher.
+  const SUGGEST_MAX = 8;
+  let suggestIndex = null;
+  function buildSuggestIndex() {
+    const out = [];
+    // `key` is the text matched; it differs from the label for other names ("usa").
+    const add = (label, sub, icon, kind, act, pop = 0, key = label) => out.push({ label, sub, icon, kind, act, pop, key: searchKey(key) });
+    for (const r of index.regions) add(r.name, "Region", r.icon, "Region", { region: r.id }, 5);
+    for (const c of index.countries) {
+      const sub = c.kind === "country" ? c.region.name : `${KIND_LABELS[c.kind]} · ${c.region.name}`;
+      add(c.name, sub, c.flag, "Destination", { q: c.name }, 5);
+      for (const a of c.aliases || []) if (searchKey(a) !== searchKey(c.name)) add(c.name, sub, c.flag, "Destination", { q: c.name }, 5, a);
+    }
+    const seen = new Set();
+    const site = (name, c, kind) => {
+      if (seen.has(kind + name)) return;
+      seen.add(kind + name);
+      add(name, `${c.name}, ${c.country.name}`, c.country.flag, kind, { q: name }, 1);
+    };
+    for (const c of index.cities) {
+      add(c.name, [c.area, c.country.name].filter(Boolean).join(", "), c.country.flag, "Place", { city: c.id }, c.pop);
+      for (const f of c.festivals) site(f.name, c, f.pride ? "Pride" : f.market ? "Christmas market" : "Festival");
+      for (const n of c.nationalParks) site(n, c, "Park");
+      if (c.unesco) site(c.unesco, c, "World Heritage");
+    }
+    return out;
+  }
+  function suggestionsFor(text) {
+    const q = searchKey(text);
+    if (!q) return [];
+    suggestIndex = suggestIndex || buildSuggestIndex();
+    const hits = [];
+    for (const s of suggestIndex) {
+      const i = s.key.indexOf(q);
+      if (i < 0) continue;
+      const rank = i === 0 ? 0 : /[^a-z0-9]/.test(s.key[i - 1]) ? 1 : q.length >= 3 ? 2 : -1;
+      if (rank >= 0) hits.push({ s, rank });
+    }
+    hits.sort((a, b) => a.rank - b.rank || b.s.pop - a.s.pop || a.s.label.length - b.s.label.length || a.s.label.localeCompare(b.s.label));
+    const shown = [];
+    const keys = new Set();
+    for (const { s } of hits) {
+      const k = JSON.stringify(s.act); // one row per result, however many names matched
+      if (keys.has(k)) continue;
+      keys.add(k);
+      shown.push(s);
+      if (shown.length === SUGGEST_MAX) break;
+    }
+    return shown;
+  }
+  // Bolds the typed text inside a suggestion, matching without accents.
+  function suggestLabel(label, text) {
+    const q = searchKey(text);
+    const plain = [...label].map((ch) => searchKey(ch) || ch);
+    let at = -1;
+    for (let i = 0, acc = ""; i < plain.length && at < 0; i++) {
+      acc = plain.slice(i).join("");
+      if (acc.startsWith(q)) at = i;
+    }
+    if (at < 0) return esc(label);
+    let end = at, len = 0;
+    while (end < plain.length && len < q.length) len += plain[end++].length;
+    const chars = [...label];
+    return `${esc(chars.slice(0, at).join(""))}<mark>${esc(chars.slice(at, end).join(""))}</mark>${esc(chars.slice(end).join(""))}`;
+  }
+
+  let suggestions = [];
+  let suggestActive = -1;
+  function closeSuggest(input = $('[data-filter="q"]')) {
+    const list = $("#search-suggest");
+    if (!list || list.hidden) return;
+    list.hidden = true;
+    list.textContent = "";
+    suggestions = [];
+    suggestActive = -1;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+  }
+  function showSuggest(input) {
+    const list = $("#search-suggest");
+    if (!list) return;
+    suggestions = suggestionsFor(input.value);
+    suggestActive = -1;
+    input.removeAttribute("aria-activedescendant");
+    if (!suggestions.length) return closeSuggest(input);
+    list.innerHTML = suggestions
+      .map(
+        (s, i) =>
+          `<li class="search-suggest__item" id="search-suggest-${i}" role="option" aria-selected="false" data-suggest="${i}"><span class="search-suggest__icon" aria-hidden="true">${esc(s.icon || "")}</span><span class="search-suggest__text"><span class="search-suggest__label">${suggestLabel(s.label, input.value)}</span><span class="search-suggest__sub">${esc(s.sub)}</span></span><span class="search-suggest__kind">${esc(s.kind)}</span></li>`
+      )
+      .join("");
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  }
+  function moveSuggest(input, step) {
+    if (!suggestions.length) return;
+    suggestActive = (suggestActive + step + suggestions.length + 1) % (suggestions.length + 1);
+    if (suggestActive === suggestions.length) suggestActive = -1;
+    const items = $("#search-suggest").children;
+    [...items].forEach((li, i) => li.setAttribute("aria-selected", String(i === suggestActive)));
+    if (suggestActive < 0) input.removeAttribute("aria-activedescendant");
+    else {
+      input.setAttribute("aria-activedescendant", items[suggestActive].id);
+      items[suggestActive].scrollIntoView({ block: "nearest" });
+    }
+  }
+  // A place opens straight away; anything else fills the search box (a region sets the
+  // Region filter instead).
+  function pickSuggest(i) {
+    const s = suggestions[i];
+    const input = $('[data-filter="q"]');
+    if (!s || !input) return;
+    closeSuggest(input);
+    if (s.act.region) {
+      state.explore.region = s.act.region;
+      state.explore.q = "";
+      const sel = $('[data-filter="region"]');
+      if (sel) sel.value = s.act.region;
+    } else {
+      state.explore.q = s.act.q || s.label;
+    }
+    input.value = state.explore.q;
+    syncSearchClear(input);
+    renderExplore();
+    if (s.act.city) openCity(s.act.city);
+    else input.focus();
+  }
+
   document.addEventListener("input", (e) => {
     if (e.target.dataset.filter === "q") {
       state.explore.q = e.target.value;
       syncSearchClear(e.target);
       renderExplore();
+      showSuggest(e.target);
     }
+  });
+  document.addEventListener("keydown", (e) => {
+    const input = e.target;
+    if (!input.dataset || input.dataset.filter !== "q") return;
+    const open = !$("#search-suggest").hidden;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!open) showSuggest(input);
+      e.preventDefault();
+      moveSuggest(input, e.key === "ArrowDown" ? 1 : -1);
+    } else if (e.key === "Enter" && open && suggestActive >= 0) {
+      e.preventDefault();
+      pickSuggest(suggestActive);
+    } else if (e.key === "Escape" && open) {
+      e.preventDefault();
+      closeSuggest(input);
+    } else if (e.key === "Tab") closeSuggest(input);
+  });
+  // Pressing a suggestion keeps focus in the box (mousedown), then picks it on click.
+  document.addEventListener("mousedown", (e) => {
+    if (e.target.closest(".search-suggest")) e.preventDefault();
+  });
+  document.addEventListener("click", (e) => {
+    const item = e.target.closest("[data-suggest]");
+    if (item) return pickSuggest(Number(item.dataset.suggest));
+    if (!e.target.closest(".search-field")) closeSuggest();
+  });
+  document.addEventListener("focusout", (e) => {
+    if (e.target.dataset && e.target.dataset.filter === "q" && !(e.relatedTarget && e.relatedTarget.closest(".search-field"))) closeSuggest(e.target);
   });
 
   // ---------- Appearance ----------
