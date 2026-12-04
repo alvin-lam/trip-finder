@@ -2586,5 +2586,8 @@
   "gl-disko-island-qeqertarsuaq": [5,5,5,5,5,5,5,5,5,5,5,5],
   "gl-tasiilaq-east-greenland": [5,5,5,5,5,5,5,5,5,5,5,5],
   "gl-qaqortoq-narsarsuaq": [5,5,5,5,5,5,5,5,5,5,5,5],
-  "gl-northeast-greenland-national-park": [5,5,5,5,5,5,5,5,5,5,5,5]
+  "gl-northeast-greenland-national-park": [5,5,5,5,5,5,5,5,5,5,5,5],
+  "nz-whangamomona": [10,10,10,9,7,6,7,7,8,8,9,9],
+  "fr-saugeais-montbenoit": [6,7,8,10,9,9,10,10,10,9,7,6],
+  "at-kugelmugel": [6,8,10,11,11,11,11,11,11,10,7,6]
 }

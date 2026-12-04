@@ -439,7 +439,8 @@
   "es-ronda": [["Feria Goyesca",[9],"A festival and bullfight in 18th-century Goya-style costume"]],
   "us-key-west-the-florida-keys": [
     ["Key West Pride",[6],"Parade and parties on Duval Street","pride"],
-    ["Fantasy Fest",[10],"Ten days of costume parades and street parties"]
+    ["Fantasy Fest",[10],"Ten days of costume parades and street parties"],
+    ["Conch Republic Independence Celebration",[4],"Ten days in late April marking the 1982 secession, with a mock sea battle"]
   ],
   "us-aspen": [["Aspen Gay Ski Week",[1],"One of the oldest gay ski weeks","pride"]],
   "ca-whistler": [["Whistler Pride & Ski Festival",[1,2],"A week of skiing, parties and events","pride"]],
@@ -460,5 +461,7 @@
   ],
   "gl-nuuk": [
     ["Greenland National Day (Ullortuneq)",[6],"21 June, the longest day, with flag-raising, kaffemik gatherings and celebrations across Greenland"]
-  ]
+  ],
+  "nz-whangamomona": [["Republic Day",[1],"Held every second January, with a country fair, sheep races and passport stamps"]],
+  "lt-uzupis": [["Užupis Day",[4],"1 April, when border posts on the bridges stamp visitors' passports"]]
 }

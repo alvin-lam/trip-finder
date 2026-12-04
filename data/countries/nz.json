@@ -20,6 +20,7 @@
     ["Bay of Islands","42341415",3,"Sailing, dolphins and Waitangi history."],
     ["Franz Josef Glacier","00150502",2,"Glacier hikes on the wild West Coast.",null,{"temps":[20,21,19,17,15,12,12,13,14,15,16,18]}],
     ["New Zealand Subantarctic Islands","00050400",1,"Remote islands of albatrosses, sea lions and giant megaherbs, reached by expedition ship.",null,{"temps":[19,19,18,15,12,10,10,11,13,14,16,18]}],
-    ["Tongariro National Park","01050513",4,"Volcanic peaks, emerald crater lakes and New Zealand's best day hike, the Alpine Crossing.",null,{"temps":[20,20,18,15,12,9,8,9,11,13,16,18]}]
+    ["Tongariro National Park","01050513",4,"Volcanic peaks, emerald crater lakes and New Zealand's best day hike, the Alpine Crossing.",null,{"temps":[20,20,18,15,12,9,8,9,11,13,16,18]}],
+    ["Whangamōmona","02130204",1,"A remote hill-country village on the Forgotten World Highway that declared itself a republic in 1989; the hotel stamps passports.",[1,2,3,11,12],{"temps":[21,22,20,17,15,12,12,13,14,15,17,19]}]
   ]
 }
