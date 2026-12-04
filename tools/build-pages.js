@@ -115,7 +115,7 @@ function placePage(city) {
   const inLoc = loc ? ` ${city.name} is in ${loc}.` : "";
   const nearSight = near1 ? ` Near ${near1}.` : "";
   const when = ` Best time to visit: ${best}.`;
-  const description = [inLoc + nearSight, nearSight, inLoc, ""].map((mid) => `${city.blurb}${mid}${when}`).find((d) => d.length <= 160) || `${city.blurb}${when}`;
+  const description = [...[inLoc + nearSight, nearSight, inLoc, ""].map((mid) => `${city.blurb}${mid}${when}`), city.blurb].find((d) => d.length <= 160) || `${city.blurb}${when}`;
   const where = [city.area, sameName(city.name, c.name) ? "" : c.name, city.region.name].filter(Boolean).join(" · ");
   const facts = [
     `<li>Where: ${esc(where)}</li>`,
