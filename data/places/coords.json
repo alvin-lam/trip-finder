@@ -2581,5 +2581,10 @@
   "is-vatnsnes-peninsula": [65.5,-20.75],
   "is-hraunfossar-husafell": [64.7,-21.05],
   "is-thorsmork": [63.683,-19.53],
-  "is-kerlingarfjoll": [64.64,-19.3]
+  "is-kerlingarfjoll": [64.64,-19.3],
+  "gl-sisimiut-aasivissuit-nipisat": [66.939,-53.673],
+  "gl-disko-island-qeqertarsuaq": [69.247,-53.537],
+  "gl-tasiilaq-east-greenland": [65.614,-37.637],
+  "gl-qaqortoq-narsarsuaq": [60.718,-46.035],
+  "gl-northeast-greenland-national-park": [76.77,-18.67]
 }

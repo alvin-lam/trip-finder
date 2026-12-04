@@ -17,8 +17,13 @@
   "blurb": "The world's largest island: icebergs, fjords and Inuit culture.",
   "cities": [
     ["Ilulissat","02150503",3,"Giant icebergs drifting from the UNESCO-listed Icefjord."],
-    ["Nuuk","03241312",2,"Colourful capital with a national museum and fjord boat trips."],
+    ["Nuuk","03241312",2,"Colourful capital with a national museum and fjord boat trips, now reached by direct international flights."],
     ["Kangerlussuaq","00150502",1,"The edge of the ice sheet and musk oxen.",[6,7,8,9]],
-    ["Kujataa","03140302",1,"Norse ruins and Inuit sheep farms in green South Greenland fjords.",null,{"temps":[-2,-3,-1,5,10,14,16,14,10,5,0,-2]}]
+    ["Kujataa","03140302",1,"Norse ruins and Inuit sheep farms in green South Greenland fjords.",null,{"temps":[-2,-3,-1,5,10,14,16,14,10,5,0,-2]}],
+    ["Sisimiut & Aasivissuit–Nipisat","04150501",2,"Greenland's second-largest town, the end of the Arctic Circle Trail and the Inuit hunting grounds of a World Heritage site.",[3,4,6,7,8],{"temps":[-8,-10,-8,-2,4,9,12,11,7,2,-2,-5]}],
+    ["Disko Island (Qeqertarsuaq)","01050401",1,"Basalt mountains across Disko Bay from Ilulissat, with summer dog-sledding on the Lyngmarksbræen glacier.",[6,7,8],{"temps":[-9,-11,-11,-4,3,9,12,10,5,0,-4,-6]}],
+    ["Tasiilaq & East Greenland","02050501",1,"Jagged peaks and the iceberg-filled Sermilik fjord, a short flight from Reykjavík via Kulusuk.",[3,4,7,8],{"temps":[-3,-3,-3,1,5,8,11,10,7,3,0,-2]}],
+    ["Qaqortoq & Narsarsuaq","03150403",1,"South Greenland's largest town, the Uunartoq hot springs and the gateway airport for the Norse and Inuit farms of Kujataa.",[6,7,8],{"temps":[-2,-2,-1,3,7,10,12,11,9,5,1,-1]}],
+    ["Northeast Greenland National Park","00050500",1,"The world's largest national park, with musk oxen, polar bears and the ice sheet, reached only by expedition ship or special permit.",[7,8],{"temps":[-17,-18,-18,-12,-3,4,8,6,-1,-9,-14,-17]}]
   ]
 }
