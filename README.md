@@ -161,9 +161,10 @@ node tools/build-pages.js --check
 - To add a destination, add a line to the `cities` list in its file in `data/countries/`, then run `npm run build`.
 - A place can take a sixth element, `{ area, temps }`, giving its state or province and its own monthly highs.
 - Capitals and parks live in the `FACTS` map.
-- Microstates and territories also take `kind`, `status` (shown to visitors), an optional `of` and an optional `maxDays`. `of` is a related country id used for pairing and the "Nearby microstates" line.
+- Microstates are the sovereign countries under 1,000 km². Microstates and territories also take `kind`, `status` (shown to visitors), an optional `of` and an optional `maxDays`. `of` is a related country id used for pairing and the "Nearby microstates" line.
 - Territories name their country in `sovereign`, and day-trip microstates name their base in `visitFrom`.
 - Micronations are ordinary places listed in the `MICRONATIONS` map.
+- Renaming a place changes its id. Add the old id to `data/places/renamed.json` (`{ oldId: newId }`): saved shortlists move to the new id, and the old address gets a page that redirects to the new one.
 - Places where nobody lives permanently are listed in the `REMOTE` map. They are labelled UNINHABITED when closed to tourists, NO PERMANENT RESIDENTS when ordinary visits are possible, and EXPEDITION ONLY when only expedition cruises, liveaboards or permit trips go.
 
 ### Typical lows
@@ -201,7 +202,7 @@ Global Geoparks and Biosphere Reserves use the `GEOPARKS` and `BIOSPHERES` maps.
 
 `geoparks.py` and `biospheres.py` build these lists from a saved copy of each page. `fetch_details.py` adds each site's centre, area and year. Reserve centres come from UNESCO's pages; Geopark centres come from OpenStreetMap, with 31 set by hand.
 
-`node tools/unesco/link.js` then writes the `GEOPARKS` and `BIOSPHERES` maps (`data/unesco/geoparks.json` and `data/unesco/biosphere-reserves.json`). A site links to up to three places in its own country (or that country's territories) within the radius of its area plus 35 km, capped at 160 km. 111 Geoparks reach 163 places and 384 reserves reach 549 places; the rest have no place nearby. A few centres that fell outside their country are corrected in `link.js`. These places carry GEOPARK and BIOSPHERE labels, and the UNESCO sites filter can show only them.
+`node tools/unesco/link.js` then writes the `GEOPARKS` and `BIOSPHERES` maps (`data/unesco/geoparks.json` and `data/unesco/biosphere-reserves.json`). A site links to up to three places in its own country (or that country's territories) within the radius of its area plus 35 km, capped at 160 km. 113 Geoparks reach 166 places and 388 reserves reach 553 places; the rest have no place nearby. A few centres that fell outside their country are corrected in `link.js`. These places carry GEOPARK and BIOSPHERE labels, and the UNESCO sites filter can show only them.
 
 ### Color schemes
 
@@ -247,7 +248,7 @@ Temperatures, costs and seasons are rough planning guides, not authoritative tra
 ## Credits and licenses
 
 - **Fonts.** Fraunces, Instrument Serif and Inter are licensed under the SIL Open Font License 1.1. The license text is in `docs/fonts/OFL.txt`.
-- **Climate data.** Typical daily temperature ranges come from NASA POWER climate averages (MERRA-2 reanalysis). Average daily highs for places in the US, Puerto Rico, Canada and Mexico come from the climate tables in their Wikipedia articles. Places whose climate is far from their country's, such as Bogotá, Ushuaia, Leh and Lima, take their highs from the climate table of a nearby weather station in its Wikipedia article. About 30 with no fitting station, such as remote parks and plateaus, use NASA POWER climate averages for 2001 to 2024, adjusted to the height of the ground around them.
+- **Climate data.** Typical daily temperature ranges come from NASA POWER climate averages (MERRA-2 reanalysis). Average daily highs for places in the US, Puerto Rico, Canada and Mexico come from the climate tables in their Wikipedia articles. Places whose climate is far from their country's, such as Bogotá, Ushuaia, Leh, Lima, Askja and Northeast Greenland National Park, take their highs from the climate table of a nearby weather station in its Wikipedia article. About 30 with no fitting station, such as remote parks and plateaus, use NASA POWER climate averages for 2001 to 2024, adjusted to the height of the ground around them.
 - **UNESCO lists.** World Heritage Sites, UNESCO Global Geoparks (unesco.org/en/iggp/geoparks) and Biosphere Reserves (unesco.org/en/mab/list).
 - **Parks.** Mexico's protected areas come from CONANP's SIMEC register. The US and Canadian park systems cover the US National Park Service and Parks Canada.
 - **Coordinates.** Park site and Geopark coordinates come from OpenStreetMap, and `tools/fill_coords.py` fills in missing place coordinates from Wikipedia.
