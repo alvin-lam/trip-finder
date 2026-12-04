@@ -358,7 +358,12 @@
     ["Hamburg Christmas markets",[11,12],"The Town Hall market and the Reeperbahn's Santa Pauli","market"]
   ],
   "be-antwerp": [["Antwerp Pride",[8],"Pride week and parade in mid-August","pride"]],
-  "is-reykjavik": [["Reykjavík Pride",[8],"Parade and Pride week in early August","pride"]],
+  "is-reykjavik": [
+    ["Reykjavík Pride",[8],"Parade and Pride week in early August","pride"],
+    ["Iceland Airwaves",[11],"Music festival in venues across the city in early November"],
+    ["Culture Night (Menningarnótt)",[8],"City-wide arts night in late August, ending in fireworks over the harbour"],
+    ["Hafnarfjörður Christmas Village",[11,12],"Wooden huts and lights in Hafnarfjörður, 10 km south of the city","market"]
+  ],
   "gb-belfast": [["Belfast Pride",[7,8],"Parade on the first Saturday of August","pride"]],
   "ie-cork": [["Cork Pride",[7,8],"Pride week and parade","pride"]],
   "nl-rotterdam": [["Rotterdam Pride",[9],"Pride week ending with a festival in late September","pride"]],
@@ -449,5 +454,8 @@
   "in-kolkata": [["Durga Puja",[9,10],"Bengal's biggest festival, with themed pandals across the city"]],
   "in-amritsar": [["Bandi Chhor Divas & Diwali",[10,11],"The Golden Temple lit with lamps and fireworks"]],
   "th-pattaya": [["Wan Lai Water Festival",[4],"Pattaya's Songkran water fights in mid-April"]],
-  "vn-da-nang": [["Da Nang International Fireworks Festival",[5,6,7],"Fireworks contests over the Han River"]]
+  "vn-da-nang": [["Da Nang International Fireworks Festival",[5,6,7],"Fireworks contests over the Han River"]],
+  "is-westman-islands-heimaey": [
+    ["Þjóðhátíð",[8],"The islands' festival over the August bank holiday weekend, with a bonfire, fireworks and a hillside sing-along"]
+  ]
 }

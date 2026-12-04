@@ -200,6 +200,27 @@ ${entries.map(([u, p]) => `  <url><loc>${u}</loc><lastmod>${dates[p].date}</last
 `;
 }
 
+// A page for a renamed place's old address: it points search engines at the new address
+// (canonical, noindex) and moves visitors there at once. It is left out of the sitemap.
+function redirectPage(id) {
+  const to = `${SITE}place/${id}/`;
+  const city = index.cityById[id];
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>${esc(TAB_TITLE)}</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="${to}" />
+  <meta http-equiv="refresh" content="0; url=../${id}/" />
+</head>
+<body>
+  <p>This page has moved to <a href="../${id}/">${esc(city.name)}</a>.</p>
+</body>
+</html>
+`;
+}
+
 /** Every generated file, as { "relative/path": contents }. */
 function build() {
   const pages = { "explore/index.html": explorePage() };
@@ -208,6 +229,8 @@ function build() {
   const dated = { ...pages };
   for (const p of ["index.html", "privacy.html"]) dated[p] = fs.readFileSync(path.join(ROOT, p), "utf8");
   const dates = pageDates(dated);
+  // An old place address sends visitors and search engines to the new one.
+  for (const [from, to] of Object.entries(index.renamed)) pages[`place/${from}/index.html`] = redirectPage(to);
   return { files: { ...pages, "sitemap.xml": sitemap(dates) }, dates };
 }
 
@@ -219,7 +242,7 @@ if (require.main === module) {
   const datesText = JSON.stringify(dates, null, 0).replace(/},/g, "},\n") + "\n";
   const datesChanged = !fs.existsSync(DATES_FILE) || fs.readFileSync(DATES_FILE, "utf8") !== datesText;
   const placeDir = path.join(ROOT, "place");
-  const want = new Set(index.cities.map((x) => x.id));
+  const want = new Set([...index.cities.map((x) => x.id), ...Object.keys(index.renamed)]);
   const stale = fs.existsSync(placeDir) ? fs.readdirSync(placeDir).filter((d) => !want.has(d)) : [];
   const changed = Object.entries(files).filter(([p, body]) => {
     const f = path.join(ROOT, p);

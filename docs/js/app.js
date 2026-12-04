@@ -214,7 +214,7 @@
       if (!raw) return;
       const data = JSON.parse(raw);
       if (data.prefs) state.prefs = E.normalizePrefs(data.prefs);
-      if (Array.isArray(data.saved)) state.saved = new Set(data.saved.filter((k) => typeof k === "string" && lookupSaved(k)));
+      if (Array.isArray(data.saved)) state.saved = new Set(data.saved.filter((k) => typeof k === "string").map(currentKey).filter((k) => lookupSaved(k)));
       if (data.theme === "light" || data.theme === "dark") document.documentElement.dataset.theme = data.theme;
       // "seasonal" (the default), "classic" or a chosen scheme such as "winter".
       if (data.colors === "classic" || (typeof data.colors === "string" && Object.prototype.hasOwnProperty.call(E.SEASON_SCHEMES, data.colors))) state.colors = data.colors;
@@ -234,6 +234,12 @@
       /* ignore */
     }
   }
+
+  // A saved place whose id has since changed keeps its place under the new id.
+  const currentKey = (key) => {
+    const [kind, id] = key.split(":");
+    return kind === "city" && index.renamed[id] ? `city:${index.renamed[id]}` : key;
+  };
 
   function lookupSaved(key) {
     const [kind, id] = key.split(":");
@@ -2227,10 +2233,12 @@ ${sel}[data-theme="dark"] { ${dark} }`;
   applyAppearance();
   readHash();
   setView(state.view);
-  // A place page (/place/<id>/) opens that place.
+  // A place page (/place/<id>/) opens that place. An old id moves to the new address.
   if (PATHS) {
     const m = location.pathname.match(PLACE_PATH);
-    if (m && index.cityById[m[1]]) openCity(m[1]);
+    const moved = m && index.renamed[m[1]];
+    if (moved) history.replaceState(null, "", location.pathname.replace(PLACE_PATH, `/place/${moved}/`));
+    if (m && index.cityById[moved || m[1]]) openCity(moved || m[1]);
   }
 
   // Back-to-top button, shown once the page has scrolled past about one screen.

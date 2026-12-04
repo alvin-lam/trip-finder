@@ -40,6 +40,7 @@ const FILES = {
   FESTIVALS: "festivals.json",
   HISTORIC_EXTRA: "parks/historic-extra.json",
   NEAREST_PLACE: "parks/nearest-place.json",
+  RENAMED: "places/renamed.json",
 };
 const SITE_PLACES_HAND = "parks/site-places.json";
 const SITE_PLACES_GENERATED = "parks/site-places-generated.json";

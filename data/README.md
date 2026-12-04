@@ -22,6 +22,7 @@ Figures are rough planning guides, not authoritative travel advice.
 | `places/country-aliases.json` | Other names visitors search for ("usa", "holland"). |
 | `places/remote.json` | Places with no permanent residents: `uninhabited`, `no-residents` or `expedition`. |
 | `places/micronations.json` | Self-declared micronations shown as places in their host countries. |
+| `places/renamed.json` | Old place ids and the ids that replaced them: `{ oldId: newId }`. Saved shortlists move to the new id, and the old address gets a page that redirects to the new one. |
 | `places/linked.json` | Shared World Heritage sites also listed under other countries. |
 | `facts/capitals-and-parks.json` | Each destination's capital and famous parks and trails. |
 | `facts/lgbtq.json` | LGBTQ+ climate per destination: `welcoming`, `mixed` or `caution`, with a note. |
@@ -50,9 +51,9 @@ Each destination file has a `cities` list. A place is one line:
 - **popularity:** 1 (hidden gem) to 5 (iconic and busy).
 - **best months:** months 1 to 12 that override the destination's own best months, or `null`.
 - **area:** the state, province or region (some countries keep this in `places/areas.json` instead).
-- **temps:** average daily highs in °C, January to December. Places in the US, Puerto Rico, Canada and Mexico take them from the climate tables in their Wikipedia articles (mostly 1991–2020 normals). Places whose climate is far from their country's take them from the climate table of a nearby weather station in its Wikipedia article. Where no station fits, they come from NASA POWER (T2M plus half of T2M_RANGE, 2001 to 2024), moved to the height of the lower ground around the place at 6.5 °C per km.
+- **temps:** average daily highs in °C, January to December. Places in the US, Puerto Rico, Canada and Mexico take them from the climate tables in their Wikipedia articles (mostly 1991–2020 normals). Places whose climate is far from their country's take them from the climate table of a nearby weather station in its Wikipedia article. Where the nearest station sits at a different height, its highs are moved by 6.5 °C per km. Where no station fits, they come from NASA POWER (T2M plus half of T2M_RANGE, 2001 to 2024), moved to the height of the lower ground around the place at 6.5 °C per km.
 
-A place's id is `<destination id>-<name in lower case>`, with accents removed and anything other than letters and digits replaced by hyphens: "Reykjavík" in Iceland is `is-reykjavik`. The maps in the other files are keyed by these ids, and the app refuses to load if an id matches no place.
+A place's id is `<destination id>-<name in lower case>`, with accents removed and anything other than letters and digits replaced by hyphens: "Reykjavík" in Iceland is `is-reykjavik`. The maps in the other files are keyed by these ids, and the app refuses to load if an id matches no place. Renaming a place changes its id, so add the old id to `places/renamed.json`.
 
 Destination fields: `cost` is 1 (very cheap) to 5 (very expensive); `temps` are representative highs; `best` are the best months. Microstates and territories also take `kind`, `status`, and optionally `of`, `sovereign`, `visitFrom` and `maxDays`.
 

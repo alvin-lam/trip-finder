@@ -234,6 +234,15 @@
       nearestForSite[site] = { city: cityById[id], km };
     }
 
+    // Old place ids and the ids that replaced them, so saved shortlists and old
+    // addresses still find the place: { oldId: newId }.
+    const renamed = Object.create(null);
+    for (const [from, to] of Object.entries(data.RENAMED || {})) {
+      if (cityById[from]) throw new Error(`RENAMED: ${from} is still a place id`);
+      if (!cityById[to]) throw new Error(`RENAMED: ${from} points at unknown place ${to}`);
+      renamed[from] = to;
+    }
+
     // Self-declared micronations inside their host countries.
     for (const [id, status] of Object.entries(data.MICRONATIONS || {})) {
       if (!cityById[id]) throw new Error(`MICRONATIONS entry ${id} matches no place`);
@@ -289,6 +298,7 @@
       regionById,
       countryById: byCountryId,
       cityById,
+      renamed,
       nearestForSite,
       homes: data.HOMES,
       interests: data.INTERESTS,

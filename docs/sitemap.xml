@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tripfinder.alltripsconsidered.com/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/explore/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/explore/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/privacy.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/fr-paris/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/fr-nice/</loc><lastmod>2026-12-03</lastmod></url>
@@ -1128,11 +1128,11 @@
   <url><loc>https://tripfinder.alltripsconsidered.com/place/us-monument-valley/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/us-page-antelope-canyon/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/us-aspen/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/us-big-bend-terlingua/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/us-big-bend-terlingua/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/us-death-valley-furnace-creek/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/us-great-basin-baker/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/us-great-sand-dunes-alamosa/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/us-isle-royale-houghton/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/us-isle-royale-houghton/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/us-petrified-forest-holbrook/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/us-voyageurs-international-falls/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/us-seward/</loc><lastmod>2026-12-03</lastmod></url>
@@ -1207,14 +1207,14 @@
   <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-anticosti-island/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-whistler/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-tobermory/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-gaspe/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-gaspe/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-revelstoke/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-waskesiu/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-marathon/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-wasagaming/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-terra-nova/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-wasagaming/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-terra-nova/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-havre-saint-pierre/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-tofino/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-tofino/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/ca-happy-valley-goose-bay/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/mx-mexico-city/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/mx-oaxaca/</loc><lastmod>2026-12-03</lastmod></url>
@@ -1653,20 +1653,34 @@
   <url><loc>https://tripfinder.alltripsconsidered.com/place/fi-petajavesi-old-church/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/fi-struve-geodetic-arc-finland/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/fi-verla-mill/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-reykjavik/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-golden-circle-south-coast/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-akureyri-lake-myvatn/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-sn-fellsnes-peninsula/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-surtsey/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-vatnajokull-national-park/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-blue-lagoon-reykjanes-peninsula/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-westfjords-isafjor-ur-dynjandi/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-jokulsarlon-diamond-beach/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-vik-reynisfjara/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-husavik/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-landmannalaugar-the-highlands/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-westman-islands-heimaey/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-sey-isfjor-ur-the-east-fjords/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-reykjavik/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-golden-circle/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-thingvellir-silfra/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-seljalandsfoss-skogafoss/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-fjadrargljufur-canyon/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-skaftafell/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-hofn-vestrahorn/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-studlagil-canyon/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-dettifoss-asbyrgi/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-askja/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-siglufjordur-the-troll-peninsula/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-grimsey/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-vatnsnes-peninsula/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-hraunfossar-husafell/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-thorsmork/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-kerlingarfjoll/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-akureyri-lake-myvatn/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-sn-fellsnes-peninsula/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-surtsey/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-vatnajokull-national-park/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-blue-lagoon-reykjanes-peninsula/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-westfjords-isafjor-ur-dynjandi/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-jokulsarlon-diamond-beach/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-vik-reynisfjara/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-husavik/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-landmannalaugar-the-highlands/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-westman-islands-heimaey/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/is-sey-isfjor-ur-the-east-fjords/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/cy-paphos/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/cy-ayia-napa/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/cy-troodos-mountains/</loc><lastmod>2026-12-03</lastmod></url>
@@ -2446,11 +2460,11 @@
   <url><loc>https://tripfinder.alltripsconsidered.com/place/gl-kangerlussuaq/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/gl-kujataa/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/fo-torshavn/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/fo-vagar/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/fo-mykines/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/fo-vagar/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/fo-mykines/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/sj-longyearbyen/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/sj-pyramiden/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tripfinder.alltripsconsidered.com/place/sj-jan-mayen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://tripfinder.alltripsconsidered.com/place/sj-jan-mayen/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/gi-the-rock/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/hk-hong-kong-island/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://tripfinder.alltripsconsidered.com/place/hk-kowloon/</loc><lastmod>2026-12-03</lastmod></url>

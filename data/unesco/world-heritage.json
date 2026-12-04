@@ -129,7 +129,6 @@
   "at-hallstatt": "Hallstatt-Dachstein / Salzkammergut Cultural Landscape",
   "be-brussels": "La Grand-Place, Brussels",
   "be-bruges": "Historic Centre of Brugge",
-  "is-golden-circle-south-coast": "Þingvellir National Park",
   "cy-paphos": "Paphos",
   "al-berat": "Historic Centres of Berat and Gjirokastra",
   "me-kotor": "Natural and Culturo-Historical Region of Kotor",
@@ -1333,5 +1332,8 @@
   "au-hobart-tasmania": "Tasmanian Wilderness",
   "kh-temple-of-preah-vihear": "Temple of Preah Vihear",
   "fr-nord-pas-de-calais-mining-basin": "Nord-Pas de Calais Mining Basin",
-  "ir-trans-iranian-railway": "Trans-Iranian Railway"
+  "ir-trans-iranian-railway": "Trans-Iranian Railway",
+  "is-thingvellir-silfra": "Þingvellir National Park",
+  "is-skaftafell": "Vatnajökull National Park – Dynamic Nature of Fire and Ice",
+  "is-dettifoss-asbyrgi": "Vatnajökull National Park – Dynamic Nature of Fire and Ice"
 }
